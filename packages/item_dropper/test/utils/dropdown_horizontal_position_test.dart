@@ -1,0 +1,132 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:item_dropper/src/utils/dropdown_position_calculator.dart';
+
+void main() {
+  for (final scenario in [
+    (
+      name: 'LTR start',
+      left: 100.0,
+      field: 120.0,
+      requested: 300.0,
+      rtl: false,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: 0.0,
+    ),
+    (
+      name: 'RTL start',
+      left: 400.0,
+      field: 120.0,
+      requested: 300.0,
+      rtl: true,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: -180.0,
+    ),
+    (
+      name: 'right edge',
+      left: 700.0,
+      field: 80.0,
+      requested: 300.0,
+      rtl: false,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: -200.0,
+    ),
+    (
+      name: 'left edge in RTL',
+      left: 20.0,
+      field: 80.0,
+      requested: 300.0,
+      rtl: true,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: -20.0,
+    ),
+    (
+      name: 'oversized',
+      left: 100.0,
+      field: 120.0,
+      requested: 1200.0,
+      rtl: false,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 800.0,
+      offset: -100.0,
+    ),
+    (
+      name: 'safe area and insets',
+      left: 100.0,
+      field: 120.0,
+      requested: 1200.0,
+      rtl: false,
+      padding: EdgeInsets.fromLTRB(20, 0, 30, 0),
+      insets: EdgeInsets.fromLTRB(5, 0, 15, 0),
+      width: 730.0,
+      offset: -75.0,
+    ),
+    (
+      name: 'narrow RTL popup',
+      left: 400.0,
+      field: 120.0,
+      requested: 80.0,
+      rtl: true,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 80.0,
+      offset: 40.0,
+    ),
+    (
+      name: 'no usable space',
+      left: 100.0,
+      field: 120.0,
+      requested: 300.0,
+      rtl: false,
+      padding: EdgeInsets.symmetric(horizontal: 450),
+      insets: EdgeInsets.zero,
+      width: 0.0,
+      offset: 350.0,
+    ),
+    (
+      name: 'exact right fit',
+      left: 500.0,
+      field: 120.0,
+      requested: 300.0,
+      rtl: false,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: 0.0,
+    ),
+    (
+      name: 'partly offscreen field',
+      left: -40.0,
+      field: 120.0,
+      requested: 300.0,
+      rtl: false,
+      padding: EdgeInsets.zero,
+      insets: EdgeInsets.zero,
+      width: 300.0,
+      offset: 40.0,
+    ),
+  ]) {
+    test(scenario.name, () {
+      final result = DropdownPositionCalculator.calculateHorizontalPlacement(
+        fieldLeft: scenario.left,
+        fieldWidth: scenario.field,
+        requestedWidth: scenario.requested,
+        windowWidth: 800,
+        padding: scenario.padding,
+        viewInsets: scenario.insets,
+        direction: scenario.rtl ? TextDirection.rtl : TextDirection.ltr,
+      );
+      expect(result.width, scenario.width);
+      expect(result.offsetX, scenario.offset);
+    });
+  }
+}
