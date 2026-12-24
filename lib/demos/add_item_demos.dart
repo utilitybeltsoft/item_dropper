@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:item_dropper/item_dropper.dart';
+
 import 'demo_data.dart';
 import 'demo_section.dart';
 
@@ -55,6 +56,11 @@ class AddMultiDemo extends StatefulWidget {
 }
 
 class _AddMultiDemoState extends State<AddMultiDemo> {
+  static final _fruitSearch = ItemDropperSearch<String>(
+    compare: (a, b, _) =>
+        a.label.toLowerCase().compareTo(b.label.toLowerCase()),
+  );
+
   List<ItemDropperItem<String>> fruitsWithAdd = List.of(DemoData.fruits);
   List<ItemDropperItem<String>> selectedFruitsWithAdd = [];
   @override
@@ -66,6 +72,7 @@ class _AddMultiDemoState extends State<AddMultiDemo> {
     selectedValue: selectedFruitsWithAdd.map((e) => e.label).join(', '),
     dropdown: MultiItemDropper<String>(
       items: fruitsWithAdd,
+      search: _fruitSearch,
       selectedItems: selectedFruitsWithAdd,
       isSelectionControlled: true,
       onChanged: (items) {
